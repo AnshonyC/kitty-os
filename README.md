@@ -102,6 +102,16 @@ Elige el programa según tu sistema actual:
 
 ---
 
+## 💡 Bueno saber
+
+- **Modo prueba (en vivo)**: entra solo; se abren la bienvenida de Fedora (para instalar) y el recorrido de kitty-OS. El sistema instalado solo muestra el recorrido.
+- **Pantallas distintas de 1920×1080**: en el primer inicio los widgets se colocan solos según el tamaño de tu pantalla; si los mueves y quieres volver al orden original, *Escritorio de Kitty → Restablecer colocación*.
+- **Gráficas**: Intel y AMD funcionan sin hacer nada. NVIDIA funciona con el driver libre; para el oficial abre *Drivers de gráficas* (con Secure Boot te pedirá registrar una llave al reiniciar, con pasos en pantalla). En AMD, los vídeos H.264 se decodifican por CPU hasta que RPM Fusion actualice su driver de vídeo.
+- **No incluye** apps que no se pueden redistribuir (Chrome, Spotify, etc.): instálalas desde *Discover*.
+- **Idioma**: el modo prueba arranca en inglés; el instalador te deja elegir español u otro idioma.
+
+---
+
 ## 🛠 Construir la ISO tú mismo
 
 Necesitas Fedora 45 (x86_64), unos 30 GB libres y `kiwi-cli`, `rpm-build` y `createrepo_c`.
