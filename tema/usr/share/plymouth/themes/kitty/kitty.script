@@ -1,0 +1,64 @@
+# Kitty Sakura — Plymouth (script). Todo visible desde el primer fotograma (simpledrm solo muestra el primero).
+N = 90;            # fotogramas del bucle de la flor
+FPS = 15;
+W = Window.GetWidth(); H = Window.GetHeight();
+Window.SetBackgroundTopColor(0, 0, 0); Window.SetBackgroundBottomColor(0, 0, 0);
+
+
+for (i = 0; i < N; i++) {
+  n = i; pre = "flor-";
+  if (n < 10) pre = pre + "00"; else if (n < 100) pre = pre + "0";
+  flor[i] = Image(pre + n + ".png");
+}
+cx = W / 2; cy = H / 2 - 40;
+f_img = Image("f.png");
+flor_s = Sprite(flor[0]); flor_s.SetPosition(cx - flor[0].GetWidth() / 2, cy - flor[0].GetHeight() / 2, 1);
+f_s = Sprite(f_img); f_s.SetPosition(cx - f_img.GetWidth() / 2, cy - f_img.GetHeight() / 2 - 2, 2);
+
+bf = Image("barra-fondo.png"); br = Image("barra-relleno.png");
+by = cy + 230;
+barra_f = Sprite(bf); barra_f.SetPosition(cx - bf.GetWidth() / 2, by, 3);
+barra_r = Sprite(br.Scale(1, br.GetHeight())); barra_r.SetPosition(cx - bf.GetWidth() / 2, by, 4); barra_r.SetOpacity(0);
+
+t = 0;
+objetivo = 0;   # progreso que reporta el sistema (solo sube)
+visto = 0;      # progreso dibujado: se acerca suave al objetivo
+fun refresco() {
+  t++;
+  k = Math.Int(t * FPS / 50) % N;
+  # respiración (±5 % en ~3 s) y balanceo suave (±0,06 rad en ~5 s); la f se queda recta
+  e = 1 + 0.05 * Math.Sin(t * 0.042);
+  a = 0.06 * Math.Sin(t * 0.025);
+  fw = Math.Int(flor[k].GetWidth() * e); fh = Math.Int(flor[k].GetHeight() * e);
+  im = flor[k].Scale(fw, fh).Rotate(a);
+  flor_s.SetImage(im);
+  flor_s.SetX(cx - im.GetWidth() / 2); flor_s.SetY(cy - im.GetHeight() / 2);
+  if (visto < objetivo) {
+    visto = visto + (objetivo - visto) * 0.06 + 0.0015;
+    if (visto > objetivo) visto = objetivo;
+    w = Math.Int(br.GetWidth() * visto);
+    if (w < 8) w = 8;
+    barra_r.SetImage(br.Scale(w, br.GetHeight())); barra_r.SetOpacity(1);
+  }
+}
+Plymouth.SetRefreshFunction(refresco);
+
+fun progreso(duracion, p) {
+  if (p > objetivo) objetivo = p;   # nunca retrocede aunque el sistema reinicie su cuenta
+}
+Plymouth.SetBootProgressFunction(progreso);
+
+# Mensajes y contraseña (por si algún día se cifra el disco o hay un aviso)
+msg = Sprite(); msg.SetPosition(cx, by + 40, 5);
+fun mensaje(texto) { im = Image.Text(texto, 1, 0.85, 0.93); msg.SetImage(im); msg.SetX(cx - im.GetWidth() / 2); }
+Plymouth.SetMessageFunction(mensaje);
+pide = Sprite(); pide.SetPosition(cx, by + 40, 5);
+fun clave(prompt, bullets) {
+  s = prompt + "  "; for (j = 0; j < bullets; j++) s = s + "*";
+  im = Image.Text(s, 1, 0.85, 0.93); pide.SetImage(im); pide.SetX(cx - im.GetWidth() / 2); pide.SetOpacity(1);
+}
+Plymouth.SetDisplayPasswordFunction(clave);
+fun normal() { pide.SetOpacity(0); }
+Plymouth.SetDisplayNormalFunction(normal);
+fun salir() { barra_r.SetImage(br); }
+Plymouth.SetQuitFunction(salir);

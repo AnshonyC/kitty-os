@@ -1,0 +1,51 @@
+<image>
+	<!-- kitty-OS: Fedora KDE Live + el diseño (paquete kitty-tema). Pon el RPM en /var/tmp/kitty-os-repo y ejecuta createrepo_c. -->
+	<profiles>
+		<profile name="Kitty-KDE-Live" description="Kitty OS Live (Fedora KDE rosa, cristal y kawaii)">
+			<requires profile="KDE-Desktop"/>
+			<requires profile="LiveInstall"/>
+		</profile>
+	</profiles>
+	<repository type="rpm-md" alias="kitty" profiles="Kitty-KDE-Live" package_gpgcheck="false">
+		<source path="dir:///var/tmp/kitty-os-repo"/>
+	</repository>
+	<repository type="rpm-md" alias="rpmfusion-free" sourcetype="metalink" profiles="Kitty-KDE-Live">
+		<source path="https://mirrors.rpmfusion.org/metalink?repo=free-fedora-$releasever&amp;arch=$basearch">
+			<signing key="file:///usr/share/distribution-gpg-keys/rpmfusion/RPM-GPG-KEY-rpmfusion-free-fedora-$releasever"/>
+		</source>
+	</repository>
+	<repository type="rpm-md" alias="rpmfusion-nonfree" sourcetype="metalink" profiles="Kitty-KDE-Live">
+		<source path="https://mirrors.rpmfusion.org/metalink?repo=nonfree-fedora-$releasever&amp;arch=$basearch">
+			<signing key="file:///usr/share/distribution-gpg-keys/rpmfusion/RPM-GPG-KEY-rpmfusion-nonfree-fedora-$releasever"/>
+		</source>
+	</repository>
+	<repository type="rpm-md" alias="rpmfusion-nonfree-steam" sourcetype="metalink" profiles="Kitty-KDE-Live">
+		<source path="https://mirrors.rpmfusion.org/metalink?repo=nonfree-fedora-steam-$releasever&amp;arch=$basearch">
+			<signing key="file:///usr/share/distribution-gpg-keys/rpmfusion/RPM-GPG-KEY-rpmfusion-nonfree-fedora-$releasever"/>
+		</source>
+	</repository>
+	<packages type="bootstrap" patternType="plusRecommended" profiles="Kitty-KDE-Live">
+		<package name="fedora-release-kde"/>
+	</packages>
+	<packages type="image" patternType="plusRecommended" profiles="Kitty-KDE-Live">
+		<package name="kitty-tema"/>
+		<package name="libavcodec-freeworld"/>   <!-- vídeo H.264 de los fondos animados -->
+		<package name="intel-media-driver"/>     <!-- decodificación por hardware (menos CPU y batería) -->
+		<package name="rpmfusion-free-release"/>
+		<package name="rpmfusion-nonfree-release"/>
+		<package name="krita"/>
+		<package name="haruna"/>
+		<!-- Juegos: Steam y drivers de 32 bits (Intel/AMD con Mesa; NVIDIA libre NVK de serie, oficial con «Drivers de gráficas») -->
+		<package name="steam"/>
+		<package name="mesa-dri-drivers.i686"/>
+		<package name="mesa-vulkan-drivers.i686"/>
+		<package name="mesa-libGL.i686"/>
+		<package name="vulkan-loader.i686"/>
+		<package name="vulkan-tools"/>
+		<package name="gamemode"/>
+		<package name="gamemode.i686"/>
+		<package name="mangohud"/>
+		<package name="mangohud.i686"/>
+		<package name="switcheroo-control"/>          <!-- portátiles con dos gráficas -->
+	</packages>
+</image>

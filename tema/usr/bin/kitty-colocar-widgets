@@ -1,0 +1,77 @@
+#!/usr/bin/python3
+"""Coloca los widgets de Kitty según el tamaño REAL de la pantalla (el diseño original es 1920x1080):
+medidores y recientes arriba a la izquierda, reloj centrado (más pequeño si la pantalla es estrecha),
+actualizaciones a la derecha y la frase centrada abajo. Escribe las posiciones en la configuración de
+Plasma y reinicia el escritorio (quitar y volver a añadir widgets no sirve: Plasma deja el hueco del
+quitado ocupado unos segundos para poder deshacer). Lo usan el primer inicio de sesión (una vez) y el
+botón «Restablecer colocación» de «Escritorio de Kitty»."""
+import os, re, subprocess, sys
+
+CONF = os.path.expanduser("~/.config/plasma-org.kde.plasma.desktop-appletsrc")
+
+
+def pantalla():
+    """Ancho y alto de la pantalla principal (kscreen-doctor), o 1920x1080 si no se puede saber."""
+    try:
+        s = subprocess.run(["kscreen-doctor", "-o"], capture_output=True, text=True, timeout=10).stdout
+        s = re.sub(r"\x1b\[[0-9;]*m", "", s)
+        m = re.search(r"Geometry: \d+,\d+ (\d+)x(\d+)", s)
+        if m:
+            return int(m.group(1)), int(m.group(2))
+    except Exception:
+        pass
+    return 1920, 1080
+
+
+def posiciones(W, H):
+    rw = min(528, max(300, int(W * 0.27)))
+    fw = min(1120, W - 80)
+    return {
+        "org.kitty.medidores": (32, 42, 464, 128),
+        "org.kitty.escritorio": (32, 176, 512, 112),
+        "org.kitty.reloj": ((W - rw) // 2, 32, rw, rw * 256 // 528),
+        "org.kitty.actualizaciones": (W - 400, 48, 368, 272),
+        "org.kitty.frases": ((W - fw) // 2, H - 328, fw, 144),
+    }
+
+
+def colocar(t, W, H):
+    """Devuelve la configuración `t` con las posiciones para una pantalla W x H."""
+    ids = {}
+    for m in re.finditer(r"^\[Containments\]\[(\d+)\]\[Applets\]\[(\d+)\]\n(?:[^\[].*\n)*?plugin=(org\.kitty\.\w+)$", t, re.M):
+        ids[m.group(3)] = (m.group(1), m.group(2))
+    pos = posiciones(W, H)
+    piezas = [f"Applet-{ids[p][1]}:{x},{y},{w},{h},0;" for p, (x, y, w, h) in pos.items() if p in ids]
+    if not piezas:
+        raise SystemExit("no hay widgets de Kitty en el escritorio")
+    cont = next(iter(ids.values()))[0]
+    valor = "".join(piezas)
+    # las posiciones van en la cabecera exacta [Containments][N] (no en [Containments][N][General])
+    m = re.search(rf"^\[Containments\]\[{cont}\]$", t, re.M)
+    if not m:
+        raise SystemExit("no encuentro la sección del escritorio")
+    i = m.end()
+    j = t.find("\n[", i)
+    j = len(t) if j < 0 else j
+    cuerpo = re.sub(r"\nItemGeometries(-\d+x\d+|Horizontal)=.*", "", t[i:j])
+    cuerpo += f"\nItemGeometries-{W}x{H}={valor}\nItemGeometriesHorizontal={valor}"
+    return t[:i] + cuerpo + t[j:]
+
+
+def main():
+    if len(sys.argv) == 5 and sys.argv[1] == "--prueba":   # --prueba ARCHIVO ANCHO ALTO: solo muestra
+        print(colocar(open(sys.argv[2]).read(), int(sys.argv[3]), int(sys.argv[4])))
+        return
+    W, H = pantalla()
+    # parar ANTES de leer: plasmashell guarda su configuración al cerrarse
+    subprocess.run(["systemctl", "--user", "stop", "plasma-plasmashell"], check=False)
+    try:
+        nuevo = colocar(open(CONF).read(), W, H)
+        open(CONF, "w").write(nuevo)
+    finally:
+        subprocess.run(["systemctl", "--user", "start", "plasma-plasmashell"], check=False)
+    print(f"ok {W}x{H}")
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,17 @@
+{
+  "KPlugin": {
+    "Id": "org.kitty.dock",
+    "Name": "Dock Kitty",
+    "Description": "Dock tipo macOS: apps fijadas y abiertas, ampliación al pasar el ratón",
+    "Icon": "preferences-system-windows",
+    "License": "LGPL-2.0-or-later",
+    "Version": "1.0",
+    "Authors": [
+      {
+        "Name": "runikka"
+      }
+    ]
+  },
+  "KPackageStructure": "Plasma/Applet",
+  "X-Plasma-API-Minimum-Version": "6.0"
+}

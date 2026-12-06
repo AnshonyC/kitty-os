@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kcfg xmlns="http://www.kde.org/standards/kcfg/1.0">
+  <kcfgfile name=""/>
+  <group name="General">
+    <entry name="frase" type="String"><default></default></entry>
+    <entry name="autor" type="String"><default></default></entry>
+    <entry name="diaFrase" type="String"><default></default></entry>
+    <entry name="tamano" type="Int"><default>26</default></entry>
+    <entry name="fuente" type="String"><default>Comfortaa</default></entry>
+    <entry name="grosor" type="Int"><default>700</default></entry>
+    <entry name="alineacion" type="Int"><default>1</default></entry>
+    <entry name="ancho" type="Int"><default>820</default></entry>
+  </group>
+</kcfg>

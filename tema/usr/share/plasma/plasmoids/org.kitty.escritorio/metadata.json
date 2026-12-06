@@ -1,0 +1,13 @@
+{
+  "KPlugin": {
+    "Id": "org.kitty.escritorio",
+    "Name": "Escritorio Kitty",
+    "Description": "Una línea con lo más reciente que has usado (clic para abrir, ••• abre todos los recientes)",
+    "Icon": "user-desktop",
+    "License": "LGPL-2.0-or-later",
+    "Version": "1.0",
+    "Authors": [{ "Name": "runikka" }]
+  },
+  "KPackageStructure": "Plasma/Applet",
+  "X-Plasma-API-Minimum-Version": "6.0"
+}

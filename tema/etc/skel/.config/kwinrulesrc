@@ -1,0 +1,12 @@
+[General]
+Order=kitty-ajustes
+
+[kitty-ajustes]
+Description=Kitty: Preferencias del sistema en cristal
+opacityactive=86
+opacityactiverule=2
+opacityinactive=80
+opacityinactiverule=2
+wmclass=systemsettings
+wmclasscomplete=false
+wmclassmatch=1

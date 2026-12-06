@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Recorrido de Kitty
+Comment=Qué hay en Kitty OS y dónde se configura cada cosa
+Exec=plasmawindowed org.kitty.bienvenida
+Icon=help-about
+Categories=System;Settings;

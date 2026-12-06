@@ -1,0 +1,15 @@
+#!/bin/bash
+# Guarda el PIN (4 dígitos, por stdin) del usuario que lo pide. Solo vía pkexec, que pide su
+# contraseña (acción org.kitty.pin.guardar); --quitar borra su PIN.
+set -euo pipefail
+[ "$EUID" = 0 ] || { echo "Usa: pkexec $0" >&2; exit 1; }
+u=$(id -nu "${PKEXEC_UID:?solo con pkexec}")
+[[ $u =~ ^[a-z_][a-z0-9_-]*$ ]] || exit 1
+install -d -m 755 /etc/kitty-pin
+if [ "${1:-}" = --quitar ]; then rm -f "/etc/kitty-pin/$u.hash"; exit 0; fi
+IFS= read -r pin || [ -n "$pin" ]
+[[ $pin =~ ^[0-9]{4}$ ]] || { echo "Deben ser exactamente 4 números." >&2; exit 2; }
+f="/etc/kitty-pin/$u.hash"
+printf %s "$pin" | openssl passwd -6 -stdin > "$f.new"
+chown "root:$(id -gn "$u")" "$f.new"; chmod 640 "$f.new"     # el bloqueo de pantalla lo lee como el usuario
+mv "$f.new" "$f"; restorecon "$f" 2>/dev/null || true

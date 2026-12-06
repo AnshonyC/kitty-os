@@ -1,0 +1,18 @@
+#!/bin/bash
+# Primer arranque del sistema instalado (el instalador reescribe /etc/default/grub): aplica el tema
+# de GRUB, el menú siempre visible y la detección de Windows (os-prober pone su icono por clase).
+set -eu
+install -d /boot/grub2/themes
+cp -a /usr/share/kitty/grub/kitty /boot/grub2/themes/
+pon() { if grep -q "^$1=" /etc/default/grub; then sed -i "s|^$1=.*|$1=$2|" /etc/default/grub; else echo "$1=$2" >> /etc/default/grub; fi; }
+pon GRUB_TERMINAL_OUTPUT '"gfxterm"'
+pon GRUB_GFXMODE '"1920x1080,auto"'
+pon GRUB_GFXPAYLOAD_LINUX '"keep"'
+pon GRUB_THEME '"/boot/grub2/themes/kitty/theme.txt"'
+pon GRUB_TIMEOUT_STYLE '"menu"'
+pon GRUB_TIMEOUT 5
+pon GRUB_DISABLE_OS_PROBER false
+grub2-editenv - unset menu_auto_hide 2>/dev/null || true
+/usr/bin/kitty-grub-clases
+grub2-mkconfig -o /boot/grub2/grub.cfg
+install -d /var/lib/kitty && touch /var/lib/kitty/primer-arranque-hecho

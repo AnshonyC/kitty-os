@@ -1,0 +1,12 @@
+{
+  "KPlugin": {
+    "Id": "org.kitty.sakura",
+    "Name": "Kitty Sakura",
+    "Description": "Tema de Alesita: flor de cerezo con la f de Fedora",
+    "Authors": [{ "Name": "Kitty" }],
+    "License": "GPL-2.0-or-later",
+    "Version": "1.0"
+  },
+  "KPackageStructure": "Plasma/LookAndFeel",
+  "X-Plasma-APIVersion": "2"
+}

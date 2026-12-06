@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Drivers de gráficas
+Comment=Comprueba tus gráficas e instala el driver oficial de NVIDIA si lo necesitas
+Exec=kitty-graficas
+Icon=video-display
+Categories=Settings;HardwareSettings;
+Keywords=nvidia;amd;intel;driver;gráfica;gpu;juegos;steam;

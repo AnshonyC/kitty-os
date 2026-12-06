@@ -1,0 +1,8 @@
+[Plymouth Theme]
+Name=Kitty Sakura
+Description=Flor de cerezo con la f de Fedora
+ModuleName=script
+
+[script]
+ImageDir=/usr/share/plymouth/themes/kitty
+ScriptFile=/usr/share/plymouth/themes/kitty/kitty.script

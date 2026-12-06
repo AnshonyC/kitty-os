@@ -1,0 +1,9 @@
+#!/bin/bash
+# Lo llama pam_exec (expose_authtok): el PIN llega por stdin. Sale 0 solo si coincide con el PIN
+# de ese usuario (/etc/kitty-pin/<usuario>.hash). Sin PIN creado -> falla y PAM pide la contraseña.
+IFS= read -r -d '' pin || true
+[[ $pin =~ ^[0-9]{4}$ ]] || exit 1
+[[ $PAM_USER =~ ^[a-z_][a-z0-9_-]*$ ]] || exit 1
+hash=$(cat "/etc/kitty-pin/$PAM_USER.hash" 2>/dev/null) || exit 1
+salt=$(cut -d'$' -f3 <<<"$hash")
+[ -n "$salt" ] && [ "$(printf %s "$pin" | openssl passwd -6 -salt "$salt" -stdin)" = "$hash" ]

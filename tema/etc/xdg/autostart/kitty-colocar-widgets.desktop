@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=Colocar widgets de Kitty
+Exec=sh -c '[ -e "$HOME/.config/kitty-widgets-colocados" ] || { sleep 6; kitty-colocar-widgets && touch "$HOME/.config/kitty-widgets-colocados"; }'
+NoDisplay=true
+X-KDE-autostart-phase=2

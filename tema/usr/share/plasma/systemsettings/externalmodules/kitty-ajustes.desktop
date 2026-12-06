@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Escritorio de Kitty
+Comment=Mostrar, ocultar y colocar el reloj, medidores, recientes, actualizaciones y frase
+Exec=plasmawindowed org.kitty.ajustes
+Icon=preferences-desktop
+Categories=Settings;
+X-KDE-System-Settings-Parent-Category=appearance
+X-KDE-Weight=1
+Keywords=widgets;reloj;frase;medidores;escritorio;kitty;

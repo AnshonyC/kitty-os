@@ -1,0 +1,13 @@
+{
+  "KPlugin": {
+    "Id": "org.kitty.actualizaciones",
+    "Name": "Actualizaciones Kitty",
+    "Description": "Actualizaciones pendientes (sistema, apps, firmware) con botón Actualizar ahora",
+    "Icon": "system-software-update",
+    "License": "LGPL-2.0-or-later",
+    "Version": "1.0",
+    "Authors": [{ "Name": "runikka" }]
+  },
+  "KPackageStructure": "Plasma/Applet",
+  "X-Plasma-API-Minimum-Version": "6.0"
+}

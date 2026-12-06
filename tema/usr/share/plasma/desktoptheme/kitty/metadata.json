@@ -1,0 +1,16 @@
+{
+  "KPlugin": {
+    "Id": "kitty",
+    "Name": "Kitty Sakura",
+    "Description": "Cristal rosa (Kitty)",
+    "License": "LGPL",
+    "Version": "2.0",
+    "EnabledByDefault": true,
+    "Authors": [
+      {
+        "Name": "runikka"
+      }
+    ]
+  },
+  "X-Plasma-API": "5.0"
+}

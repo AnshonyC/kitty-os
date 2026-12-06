@@ -1,0 +1,13 @@
+{
+  "KPlugin": {
+    "Id": "org.kitty.ajustes",
+    "Name": "Escritorio de Kitty",
+    "Description": "Mostrar, ocultar y colocar los widgets de Kitty",
+    "Icon": "preferences-desktop",
+    "License": "GPL-3.0-or-later",
+    "Version": "1.0",
+    "Authors": [{ "Name": "Runikka" }]
+  },
+  "KPackageStructure": "Plasma/Applet",
+  "X-Plasma-API-Minimum-Version": "6.0"
+}

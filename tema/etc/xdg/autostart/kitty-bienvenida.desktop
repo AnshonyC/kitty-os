@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Recorrido de Kitty
+Exec=sh -c '[ -e "$HOME/.config/kitty-bienvenida-vista" ] || exec plasmawindowed org.kitty.bienvenida'
+Icon=help-about
+X-KDE-autostart-phase=2
+NoDisplay=true

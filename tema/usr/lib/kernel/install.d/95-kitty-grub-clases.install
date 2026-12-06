@@ -1,0 +1,4 @@
+#!/bin/bash
+# Kitty: reasigna clases de GRUB (texto del menú en imágenes) tras instalar/quitar kernels
+[ "$1" = add ] || [ "$1" = remove ] || exit 0
+/usr/bin/kitty-grub-clases

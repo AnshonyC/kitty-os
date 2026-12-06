@@ -1,0 +1,34 @@
+# Kitty Sakura — tema GRUB. Panel de cristal horneado en background.png: 26%..74% x 30%..80%.
+# OJO: GRUB no acepta decimales en porcentajes (cae al menú de texto).
+title-text: ""
+desktop-color: "#e8d8ea"
+desktop-image: "background.png"
+desktop-image-scale-method: "stretch"
+terminal-font: "Unifont Regular 16"
+terminal-left: "27%"
+terminal-top: "31%"
+terminal-width: "46%"
+terminal-height: "48%"
+terminal-border: "0"
+terminal-box: "term_*.png"
+
++ boot_menu {
+  # Con Secure Boot GRUB solo carga su fuente unicode: el texto va dibujado en los iconos (icons/<clase>.png)
+  # y el texto de GRUB se empuja fuera del menú (item_icon_space enorme: queda fuera de la pantalla) y con el color del panel.
+  left = 30% top = 40% width = 40% height = 32%
+  item_font = "Unifont Regular 16" item_color = "#e8d8ea"
+  selected_item_font = "Unifont Regular 16" selected_item_color = "#eec6ec"
+  selected_item_pixmap_style = "sel_*.png"
+  icon_width = 600 icon_height = 50 item_icon_space = 2400
+  item_height = 54 item_padding = 6 item_spacing = 6
+  scrollbar = false
+}
+
++ progress_bar {
+  id = "__timeout__"
+  left = 33% top = 73% width = 34% height = 6
+  fg_color = "#ef8fc4" bg_color = "#f3dcea" border_color = "#e9c3dc"
+  text = ""
+}
+
+

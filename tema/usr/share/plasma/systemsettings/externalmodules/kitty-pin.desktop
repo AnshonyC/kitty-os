@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Exec=/usr/bin/cambiar-pin
+Icon=dialog-password
+Name=PIN de acceso
+Comment=PIN de 4 dígitos para iniciar sesión y desbloquear
+Keywords=pin;contraseña;password;login;bloqueo;
+Categories=Settings;
+X-KDE-System-Settings-Parent-Category=system-administration
+X-KDE-Weight=41

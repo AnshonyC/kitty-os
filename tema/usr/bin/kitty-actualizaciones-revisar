@@ -1,0 +1,15 @@
+#!/bin/bash
+# Lista las actualizaciones pendientes SIN instalar nada (no necesita root):
+#   SIS <paquete> <versión>   (dnf: sistema y programas RPM, incluido el kernel)
+#   APP <id> <versión>        (flatpak)
+#   FW  <dispositivo> <versión> (firmware, fwupd)
+dnf -q check-upgrade --refresh 2>/dev/null | awk 'NF==3 && $1 !~ /^(Obsoleting|Security|Upgrades)/ {sub(/\.[^.]*$/,"",$1); print "SIS", $1, $2}'
+for r in $(flatpak remotes --columns=name 2>/dev/null); do flatpak remote-ls --updates --columns=application,version "$r" 2>/dev/null; done | awk 'NF {print "APP", $1, ($2==""?"-":$2)}'
+fwupdmgr get-updates --json 2>/dev/null | python3 -c '
+import json,sys
+try:
+    for d in json.load(sys.stdin).get("Devices",[]):
+        for r in d.get("Releases",[])[:1]: print("FW", d.get("Name","?").replace(" ","_"), r.get("Version","?"))
+except Exception: pass' 2>/dev/null
+. /etc/os-release; echo "VER Fedora $VERSION_ID · kernel $(uname -r | cut -d- -f1)"
+echo FIN

@@ -1,0 +1,3 @@
+# Kitty OS: actualizaciones de Steam (repositorio de RPM Fusion que Fedora trae desactivado)
+[rpmfusion-nonfree-steam]
+enabled=1

@@ -1,0 +1,32 @@
+#!/bin/bash
+# «Drivers de gráficas»: Intel y AMD ya funcionan (Mesa libre, también 32 bits para Steam).
+# NVIDIA funciona de serie con el driver libre (NVK); aquí se instala el oficial, que rinde más.
+# Con Secure Boot el módulo se firma con una llave propia que se registra al reiniciar (MOK).
+set -u
+t="Drivers de gráficas"
+lista=$(lspci -nn | grep -iE "vga|3d|display" | sed 's/^[^ ]* //')
+if ! lspci -nn | grep -iE "vga|3d|display" | grep -qi nvidia; then
+  kdialog --title "$t" --msgbox "Tus gráficas ya tienen su driver (Mesa):\n\n$lista\n\nNo hace falta instalar nada. 🌸"
+  exit 0
+fi
+if rpm -q akmod-nvidia >/dev/null 2>&1; then
+  kdialog --title "$t" --msgbox "El driver oficial de NVIDIA ya está instalado.\n\n$lista"
+  exit 0
+fi
+kdialog --title "$t" --yesno "Tienes una gráfica NVIDIA:\n\n$lista\n\nAhora funciona con el driver libre. ¿Instalo el driver OFICIAL de NVIDIA (más rendimiento en juegos)?\n\nTarda unos minutos y necesita internet." || exit 0
+exec konsole --hide-menubar -e bash -c '
+  set -e
+  echo "🌸 Instalando el driver oficial de NVIDIA…"
+  sudo dnf install -y akmod-nvidia xorg-x11-drv-nvidia-cuda xorg-x11-drv-nvidia-libs.i686
+  if mokutil --sb-state 2>/dev/null | grep -qi enabled; then
+    echo; echo "🔐 Secure Boot está activo: hay que registrar la llave que firma el driver."
+    sudo kmodgenca -a
+    echo; echo "Elige ahora una contraseña corta (te la pedirá UNA vez al reiniciar):"
+    sudo mokutil --import /etc/pki/akmods/certs/public_key.der
+    echo; echo "Al reiniciar saldrá una pantalla azul (MOK Manager):"
+    echo "  «Enroll MOK» → «Continue» → «Yes» → escribe esa contraseña → «Reboot»."
+  fi
+  echo; echo "⏳ Compilando el módulo (puede tardar 5 minutos)…"
+  sudo akmods --force
+  echo; echo "✓ Listo. Reinicia para usar el driver de NVIDIA."
+  read -rp "Pulsa Enter para cerrar…" _'

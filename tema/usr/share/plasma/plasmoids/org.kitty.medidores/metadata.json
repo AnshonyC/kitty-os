@@ -1,0 +1,13 @@
+{
+  "KPlugin": {
+    "Id": "org.kitty.medidores",
+    "Name": "Medidores Kitty",
+    "Description": "Procesador, RAM, disco y gráfica en tiempo real (burbujas kawaii)",
+    "Icon": "utilities-system-monitor",
+    "License": "LGPL-2.0-or-later",
+    "Version": "1.0",
+    "Authors": [{ "Name": "runikka" }]
+  },
+  "KPackageStructure": "Plasma/Applet",
+  "X-Plasma-API-Minimum-Version": "6.0"
+}

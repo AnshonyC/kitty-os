@@ -1,0 +1,22 @@
+#!/bin/bash
+# Actualiza TODO: sistema (dnf), aplicaciones (flatpak) y firmware (fwupd).
+# Lo abre el botón «Actualizar ahora» del escritorio en una terminal.
+rosa=$'\e[38;5;211m'; ok=$'\e[38;5;150m'; n=$'\e[0m'
+echo "${rosa}🌸 Actualizar Kitty${n}"
+echo
+echo "Se ejecutará, en este orden:"
+echo "  1. sudo dnf upgrade --refresh        (sistema, programas, kernel)"
+echo "  2. flatpak update                    (aplicaciones de la tienda)"
+echo "  3. sudo fwupdmgr refresh / update    (firmware del equipo)"
+echo
+read -rp "${rosa}Pulsa Enter para empezar (o cierra la ventana para cancelar)…${n}" _
+set -o pipefail
+paso() { echo; echo "${rosa}▶ $1${n}"; }
+fallos=0
+paso "Sistema (dnf)";        sudo dnf upgrade --refresh -y || fallos=1
+paso "Aplicaciones (flatpak)"; flatpak update -y --noninteractive || fallos=1
+paso "Firmware (fwupd)";     sudo fwupdmgr refresh --force >/dev/null 2>&1; sudo fwupdmgr update -y --no-reboot-check 2>/dev/null || true
+echo
+if [ $fallos = 0 ]; then echo "${ok}✓ Todo actualizado.${n}"; else echo "⚠ Hubo algún error: revisa los mensajes de arriba."; fi
+[ -f /var/run/reboot-required ] || dnf needs-restarting -r >/dev/null 2>&1 || echo "${rosa}Conviene reiniciar para aplicar el kernel o el sistema.${n}"
+read -rp "Pulsa Enter para cerrar…" _

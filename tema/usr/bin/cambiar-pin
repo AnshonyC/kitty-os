@@ -1,0 +1,26 @@
+#!/bin/bash
+# Ventana «PIN de acceso» (Ajustes): crear, cambiar o quitar el PIN de 4 dígitos.
+# Guardar pide la contraseña del usuario (polkit), así nadie más puede ponerle un PIN.
+t="PIN de acceso"
+if [ -e "/etc/kitty-pin/$USER.hash" ]; then
+  op=$(kdialog --title "$t" --menu "Tienes un PIN. ¿Qué quieres hacer?" cambiar "Cambiar el PIN" quitar "Quitar el PIN (solo contraseña)") || exit 0
+else
+  kdialog --title "$t" --yesno "Crea un PIN de 4 números para iniciar sesión y desbloquear más rápido.\nTu contraseña seguirá funcionando igual." || exit 0
+  op=cambiar
+fi
+if [ "$op" = quitar ]; then
+  pkexec /usr/libexec/kitty-pin-guardar --quitar && kdialog --title "$t" --msgbox "PIN quitado. Ahora se entra con la contraseña."
+  exit 0
+fi
+while :; do
+  a=$(kdialog --title "$t" --password "Nuevo PIN (4 números):") || exit 0
+  [[ $a =~ ^[0-9]{4}$ ]] || { kdialog --title "$t" --sorry "Deben ser exactamente 4 números."; continue; }
+  b=$(kdialog --title "$t" --password "Repite el nuevo PIN:") || exit 0
+  [ "$a" = "$b" ] && break
+  kdialog --title "$t" --sorry "No coinciden, inténtalo otra vez."
+done
+if printf '%s\n' "$a" | pkexec /usr/libexec/kitty-pin-guardar; then
+  kdialog --title "$t" --msgbox "PIN guardado ✔  Tu contraseña sigue funcionando igual."
+else
+  kdialog --title "$t" --error "No se guardó el PIN."
+fi

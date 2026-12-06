@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=Aviso de gráfica NVIDIA
+Exec=sh -c 'lspci | grep -qi nvidia && ! rpm -q akmod-nvidia >/dev/null 2>&1 && [ ! -e "$HOME/.config/kitty-graficas-avisado" ] && touch "$HOME/.config/kitty-graficas-avisado" && notify-send -a "Kitty" -i video-display "Tienes una gráfica NVIDIA" "Funciona ya con el driver libre. Para más rendimiento en juegos abre «Drivers de gráficas» en el menú."'
+NoDisplay=true
+X-KDE-autostart-phase=2

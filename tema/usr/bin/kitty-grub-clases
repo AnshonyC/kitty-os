@@ -1,0 +1,10 @@
+#!/bin/bash
+# Kitty: el kernel más nuevo = clase "fedora", los demás "fedora-anterior", el de rescate "fedora-rescate".
+# (Con Secure Boot el texto del menú va en imágenes por clase: /boot/grub2/themes/kitty/icons/<clase>.png)
+cd /boot/loader/entries 2>/dev/null || exit 0
+nuevo=$(ls *.conf 2>/dev/null | grep -v rescue | sort -V | tail -1)
+for f in *.conf; do
+  [ -f "$f" ] || continue
+  c=fedora-anterior; [[ $f == *rescue* ]] && c=fedora-rescate; [ "$f" = "$nuevo" ] && c=fedora
+  if grep -q '^grub_class' "$f"; then sed -i "s/^grub_class .*/grub_class $c/" "$f"; else echo "grub_class $c" >> "$f"; fi
+done
